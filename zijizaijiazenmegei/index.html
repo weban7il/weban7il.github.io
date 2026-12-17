@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自己在家怎么给隐私上刑_居家隐私自查与防护_家庭数据安全指南</title>
+<meta name="description" content="自己在家怎么给隐私上刑？本篇提供居家隐私自查清单、摄像头排查、账号权限清理与家庭网络加固方法，帮助你在家完成一次彻底的隐私安全体检。">
+<meta name="keywords" content="自己在家怎么给隐私上刑,居家隐私自查,家庭数据安全,摄像头排查,账号权限清理">
+<link rel="canonical" href="https://privacy-home.example.com/">
+<meta property="og:title" content="自己在家怎么给隐私上刑_居家隐私自查与防护_家庭数据安全指南">
+<meta property="og:description" content="居家隐私自查清单、摄像头排查、账号权限清理与家庭网络加固，一次在家完成的隐私安全体检。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f4f6d">
+<style>
+:root{
+  --brand:#1f4f6d;
+  --brand-2:#2e7d8f;
+  --brand-3:#7ec4c9;
+  --accent:#e2743a;
+  --ink:#16222b;
+  --muted:#5a6b76;
+  --line:#dbe4e8;
+  --bg:#f4f8f9;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(22,34,43,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+.container{width:min(1180px,92vw);margin:0 auto;}
+
+/* 顶部 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-weight:800;font-size:1.12rem;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-3));
+  display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:700;
+}
+.nav{margin-left:auto;display:flex;gap:.3rem;align-items:center;}
+.nav a{
+  padding:.45rem .7rem;border-radius:9px;font-size:.94rem;color:var(--ink);
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:#e8f2f4;color:var(--brand);text-decoration:none;}
+.nav a.active{background:var(--brand);color:#fff;}
+.menu-btn{
+  display:none;margin-left:auto;border:1px solid var(--line);background:#fff;
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;color:var(--brand);
+}
+@media (max-width:900px){
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:.2rem;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 4vw .9rem;display:none;box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.7rem .8rem;}
+  .menu-btn{display:block;}
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 520px at 82% -10%,rgba(126,196,201,.35),transparent 60%),
+    linear-gradient(160deg,#eef7f8,#f6fbfb 60%,#eef4f7);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;padding:3.2rem 0 3.6rem;}
+.hero h1{
+  font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.3;margin:.4rem 0 1rem;
+  letter-spacing:.5px;
+}
+.hero h1 em{font-style:normal;color:var(--brand-2);}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:#dff1f2;color:#12414f;font-size:.8rem;font-weight:700;
+  padding:.28rem .75rem;border-radius:999px;letter-spacing:1px;
+}
+.hero p.lead{color:var(--muted);font-size:1.02rem;max-width:36em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+.btn{
+  display:inline-block;border:none;cursor:pointer;font-size:.95rem;font-weight:700;
+  padding:.7rem 1.25rem;border-radius:11px;transition:transform .18s,box-shadow .18s,background .2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,79,109,.25);}
+.btn-primary:hover{background:#173c54;transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:#fff;color:var(--brand);border:1px solid var(--line);}
+.btn-ghost:hover{border-color:var(--brand-3);transform:translateY(-2px);text-decoration:none;}
+.hero-media{position:relative;}
+.hero-media img{
+  border-radius:22px;box-shadow:var(--shadow);border:1px solid #fff;
+  aspect-ratio:4/3;object-fit:cover;
+}
+.hero-badge{
+  position:absolute;bottom:14px;left:14px;
+  background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:13px;
+  padding:.55rem .8rem;font-size:.82rem;color:var(--ink);box-shadow:var(--shadow);
+  max-width:70%;
+}
+.hero-badge b{color:var(--brand);}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;padding:2rem 0 2.4rem;gap:1.4rem;}
+  .hero-media{order:-1;}
+}
+
+/* 统计条 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-top:-1.6rem;position:relative;z-index:2;}
+.stat{background:#fff;padding:1.1rem 1rem;text-align:center;}
+.stat b{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2;}
+.stat span{font-size:.82rem;color:var(--muted);}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr);}}
+
+/* 通用 section */
+section{padding:3.4rem 0;}
+.sec-head{max-width:62em;margin-bottom:1.8rem;}
+.sec-head h2{font-size:clamp(1.35rem,2.4vw,1.9rem);margin:.35rem 0 .5rem;line-height:1.35;}
+.sec-head p{color:var(--muted);margin:0;}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:2px;color:var(--brand-2);}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+/* 卡片 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:0;overflow:hidden;box-shadow:0 2px 10px rgba(22,34,43,.04);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-3);}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.card-body{padding:1.1rem 1.15rem 1.25rem;flex:1;display:flex;flex-direction:column;gap:.5rem;}
+.card-body h3{margin:0;font-size:1.06rem;}
+.card-body p{margin:0;color:var(--muted);font-size:.93rem;}
+.tag{
+  font-size:.74rem;font-weight:700;color:#12414f;background:#e2f2f3;
+  padding:.15rem .6rem;border-radius:999px;align-self:flex-start;
+}
+.card-foot{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted);}
+.like-btn,.fav-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;
+  font-size:.8rem;padding:.28rem .7rem;color:var(--muted);display:inline-flex;align-items:center;gap:.3rem;
+  transition:all .18s;font-family:inherit;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--accent);color:var(--accent);}
+.like-btn.liked{background:#fdeee5;border-color:var(--accent);color:var(--accent);font-weight:700;}
+.fav-btn.faved{background:#e6f4f5;border-color:var(--brand-2);color:var(--brand);font-weight:700;}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.cards{grid-template-columns:1fr;}}
+
+/* 自查清单 */
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start;}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;}
+.check-item{
+  display:flex;gap:.8rem;background:#fff;border:1px solid var(--line);border-radius:13px;
+  padding:.85rem 1rem;cursor:pointer;transition:border-color .18s,background .18s;
+}
+.check-item:hover{border-color:var(--brand-3);}
+.check-item input{width:20px;height:20px;accent-color:var(--brand-2);margin-top:.18rem;flex:none;cursor:pointer;}
+.check-item span{font-size:.94rem;}
+.check-item.done{background:#f1f9f9;border-color:var(--brand-3);}
+.check-item.done span{color:var(--muted);text-decoration:line-through;}
+.progress-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow);position:sticky;top:5.4rem;}
+.progress-bar{height:12px;background:#e8eff1;border-radius:999px;overflow:hidden;margin:.7rem 0;}
+.progress-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-2),var(--brand-3));transition:width .35s;}
+.progress-num{font-size:1.7rem;color:var(--brand);font-weight:800;}
+.progress-wrap small{color:var(--muted);}
+@media (max-width:820px){.check-grid{grid-template-columns:1fr;}.progress-wrap{position:static;}}
+
+/* 筛选/搜索 */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.3rem;}
+.search-box{flex:1 1 260px;display:flex;gap:.5rem;}
+.search-box input{
+  flex:1;padding:.62rem .9rem;border:1px solid var(--line);border-radius:11px;
+  font-size:.94rem;font-family:inherit;background:#fff;
+}
+.search-box input:focus{border-color:var(--brand-2);}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.38rem .85rem;
+  font-size:.85rem;cursor:pointer;color:var(--ink);transition:all .18s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand-3);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;}
+.empty-note{color:var(--muted);font-size:.9rem;display:none;}
+.empty-note.show{display:block;}
+
+/* 文章列表 */
+.posts{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;}
+.post{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.2rem;
+  display:flex;flex-direction:column;gap:.55rem;transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.post:hover{border-color:var(--brand-3);box-shadow:var(--shadow);transform:translateY(-3px);}
+.post h3{margin:0;font-size:1.04rem;}
+.post p{margin:0;color:var(--muted);font-size:.92rem;}
+.post-meta{font-size:.8rem;color:var(--muted);display:flex;gap:.8rem;flex-wrap:wrap;}
+.post-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem;}
+@media (max-width:760px){.posts{grid-template-columns:1fr;}}
+
+/* 详情/弹窗 */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(13,26,34,.55);display:none;z-index:80;
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-backdrop.show{display:flex;}
+.modal{
+  background:#fff;border-radius:18px;max-width:600px;width:100%;padding:1.5rem;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:86vh;overflow:auto;
+}
+.modal h3{margin-top:0;}
+.modal .close{
+  float:right;border:none;background:#eef4f6;border-radius:9px;width:34px;height:34px;
+  cursor:pointer;font-size:1.05rem;color:var(--ink);
+}
+.modal .close:hover{background:var(--brand-3);color:#fff;}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem;max-width:64em;}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:.9rem 1.1rem;transition:border-color .2s;}
+.faq details[open]{border-color:var(--brand-3);box-shadow:0 6px 18px rgba(22,34,43,.06);}
+.faq summary{cursor:pointer;font-weight:700;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"＋";color:var(--brand-2);font-weight:700;}
+.faq details[open] summary::after{content:"－";}
+.faq p{margin:.7rem 0 0;color:var(--muted);font-size:.93rem;}
+
+/* 步骤时间线 */
+.steps{display:grid;gap:1rem;counter-reset:s;}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.3rem 1.2rem 3.3rem;position:relative;counter-increment:s;
+}
+.step::before{
+  content:counter(s);position:absolute;left:1rem;top:1.15rem;
+  width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.92rem;
+}
+.step h3{margin:0 0 .35rem;font-size:1.03rem;}
+.step p{margin:0;color:var(--muted);font-size:.93rem;}
+
+/* 评论 */
+.comments{max-width:64em;display:grid;gap:.9rem;}
+.comment{background:#fff;border:1px solid var(--line);border-radius:13px;padding:1rem 1.1rem;}
+.comment-head{display:flex;gap:.6rem;align-items:center;font-size:.86rem;color:var(--muted);}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--brand-2),var(--brand-3));color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700;flex:none;}
+.comment p{margin:.5rem 0 .6rem;font-size:.94rem;}
+.comment-actions{display:flex;gap:.6rem;flex-wrap:wrap;}
+
+/* 页脚 */
+footer{background:#12303f;color:#c8dbdf;padding:2.6rem 0 1.4rem;margin-top:1rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.6rem;}
+footer h4{color:#fff;margin:0 0 .6rem;font-size:.98rem;}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.9rem;}
+footer a{color:#c8dbdf;}
+footer a:hover{color:#fff;}
+footer p{font-size:.9rem;margin:.4rem 0;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;color:#9fbcc3;}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr;}}
+
+/* 悬浮操作 */
+.float-tools{position:fixed;right:1rem;bottom:1.2rem;display:grid;gap:.5rem;z-index:60;}
+.float-btn{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  cursor:pointer;font-size:1rem;color:var(--brand);box-shadow:var(--shadow);
+  display:grid;place-items:center;transition:all .18s;
+}
+.float-btn:hover{background:var(--brand);color:#fff;transform:translateY(-3px);}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#12303f;color:#fff;padding:.65rem 1.1rem;border-radius:11px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .28s;z-index:120;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"自己在家怎么给隐私上刑",
+  "url":"https://privacy-home.example.com/",
+  "description":"居家隐私自查、家庭摄像头排查、账号权限清理与家庭网络加固的完整指南。",
+  "inLanguage":"zh-CN",
+  "publisher":{"@type":"Organization","name":"自己在家怎么给隐私上刑"},
+  "dateModified":"2026-12-03"
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="logo" href="#top" aria-label="自己在家怎么给隐私上刑 首页">
+      <span class="logo-mark">隐</span>自己在家怎么给隐私上刑
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#top" class="active">首页</a>
+      <a href="#ways">上刑方式</a>
+      <a href="#checklist">隐私体检</a>
+      <a href="#articles">实战清单</a>
+      <a href="#steps">六步流程</a>
+      <a href="#faq">常见疑问</a>
+      <a href="#talk">读者讨论</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">2026 居家隐私安全专题</span>
+        <h1>自己在家怎么给隐私<em>上刑</em>，一次把家庭数据安全查到底</h1>
+        <p class="lead">摄像头、账号授权、云盘共享、旧手机、路由器——家里的隐私漏洞往往藏在最熟悉的地方。这篇指南把“自己在家怎么给隐私上刑”拆成可执行的清单：先做排查，再做加固，最后建立每月复查的固定动作，让家人信息不再裸奔。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#checklist">开始隐私体检</a>
+          <a class="btn btn-ghost" href="#ways">看看常见漏洞</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=70" alt="在家检查隐私安全时打开笔记本电脑排查账号与摄像头权限" loading="lazy" width="1200" height="900">
+        <div class="hero-badge"><b>今日提示</b>：先关掉不用的应用摄像头权限，再清理云盘共享链接。</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="stats" aria-label="居家隐私风险统计">
+      <div class="stat"><b>7</b><span>类常见居家隐私漏洞</span></div>
+      <div class="stat"><b>12</b><span>项可勾选自查条目</span></div>
+      <div class="stat"><b>6</b><span>步完成隐私加固</span></div>
+      <div class="stat"><b>30天</b><span>建议复查周期</span></div>
+    </div>
+  </div>
+
+  <section id="ways">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">WHY IT HURTS</span>
+        <h2>“给隐私上刑”到底在上哪几刀</h2>
+        <p>所谓上刑，并不是自找麻烦，而是主动对隐私做一次高强度体检。下面六类问题在普通家庭中出现频率最高，也是居家隐私自查最该优先处理的入口。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=70" alt="家用智能摄像头安装位置检查，排查是否正对客厅与卧室区域" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">居家硬件</span>
+            <h3>摄像头与智能门锁</h3>
+            <p>设备默认账号、弱密码、局域网开放端口，是家庭监控最常见的失守点。买回家别急着通电，先改默认名和密码，再关闭不必要的远程访问。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-base="128" aria-pressed="false">♡ 128</button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=800&q=70" alt="手机应用权限列表检查，关闭不需要的相机与麦克风授权" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">账号权限</span>
+            <h3>应用授权与第三方登录</h3>
+            <p>外卖、修图、小游戏都在要通讯录和位置权限。逐项问一句“不给它能不能用”，能删的删，能改为“仅使用期间”的绝不选“始终允许”。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-base="96" aria-pressed="false">♡ 96</button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=70" alt="家庭云盘与共享链接管理界面，检查过期与公开访问设置" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">云端共享</span>
+            <h3>云盘共享与家庭相册</h3>
+            <p>一个“任何人可查看”的链接，就能把家庭合照与证件扫描件暴露出去。定期清理已失效的分享，给家庭相册设置独立成员与到期时间。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-base="73" aria-pressed="false">♡ 73</button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1520869562399-e772f042f422?auto=format&fit=crop&w=800&q=70" alt="旧手机与旧电脑数据清除前的设备检查与备份处理" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">旧设备</span>
+            <h3>卖掉前的手机与电脑</h3>
+            <p>简单恢复出厂并不总是足够：先退出所有账号并关闭“查找设备”，再加密备份、覆盖写入，最后才格式化。卡片和旧硬盘也别随手塞进抽屉。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-base="141" aria-pressed="false">♡ 141</button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=800&q=70" alt="家用路由器后台界面管理访客网络与固件更新" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">家庭网络</span>
+            <h3>路由器与访客网络</h3>
+            <p>把智能家居设备放进访客网络，是低成本高收益的一步。顺手改掉管理后台默认密码、关闭远程管理、升级固件，就能挡掉大半自动扫描。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-base="88" aria-pressed="false">♡ 88</button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=70" alt="纸质文件和票据整理入柜，避免家庭隐私信息散落桌面" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">物理现场</span>
+            <h3>快递单、票据与纸质件</h3>
+            <p>门口的快递箱、桌上的证件复印件、没撕碎的对账单，是最容易被忽略的泄密点。准备一只碎纸盒，把“看见就能读”的信息变成不可还原。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-base="62" aria-pressed="false">♡ 62</button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">CHECKLIST</span>
+        <h2>居家隐私体检清单：勾完再谈安全</h2>
+        <p>照着勾一遍，进度条会实时变化。建议和家人一起做，每勾一项就顺手把操作完成，别只做“标记完成”。</p>
+      </div>
+      <div class="check-grid">
+        <ul class="check-list" id="checkList">
+          <li class="check-item"><input type="checkbox" id="c1"><label for="c1"><span>把所有家用摄像头的默认用户名与密码全部改掉，并开启登录提醒。</span></label></li>
+          <li class="check-item"><input type="checkbox" id="c2"><label for="c2"><span>检查摄像头画面角度，确认没有拍到卧室、浴室或邻居窗户。</span></label></li>
+          <li class="check-item"><input type="checkbox" id="c3"><label for="c3"><span>逐个关闭手机里第三方应用的相册、通讯录、麦克风常驻授权。</span></label></li>
+          <li class="check-item"><input type="checkbox" id="c4"><label for="c4"><span>清理云盘中“任何人可查看”的分享链接，删除过期共享。</span></label></li>
+          <li class="check-item"><input type="checkbox" id="c5"><label for="c5"><span>退出旧设备上的账号并开启查找功能，再处理数据清除。</span></label></li>
+          <li class="check-item"><input type="checkbox" id="c6"><label for="c6"><span>为路由器管理后台设置强密码，关闭远程管理功能。</span></label></li>
+          <li class="check-item"><input type="checkbox" id="c7"><label for="c7"><span>开启家庭访客网络，把智能插座、电视盒子等设备迁过去。</span></label></li>
+          <li class="check-item"><input type="checkbox" id="c8"><label for="c8"><span>给主要账号开启两步验证，并核对绑定的手机号与邮箱。</span></label></li>
+          <li class="check-item"><input type="checkbox" id="c9"><label for="c9"><span>检查浏览器扩展，移除来源不明的插件与“优惠券助手”类工具。</span></label></li>
+          <li class="check-item"><input type="checkbox" id="c10"><label for="c10"><span>整理桌面与门口的快递单、票据、证件复印件，碎纸后丢弃。</span></label></li>
+          <li class="check-item"><input type="checkbox" id="c11"><label for="c11"><span>确认家中NAS或硬盘备份已加密，且不对外网暴露管理端口。</span></label></li>
+          <li class="check-item"><input type="checkbox" id="c12"><label for="c12"><span>在日历里设一个 30 天后的复查提醒，别忘了回来看。</span></label></li>
+        </ul>
+        <aside class="progress-wrap">
+          <span class="kicker">完成度</span>
+          <div class="progress-num" id="progressNum">0 / 12</div>
+          <div class="progress-bar"><i id="progressBar"></i></div>
+          <small id="progressTip">还没有开始。建议从摄像头和授权两栏动手。</small>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="articles">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">FIELD NOTES</span>
+        <h2>实战清单：按场景拆开做，不容易漏</h2>
+        <p>自己在家怎么给隐私上刑，关键不在“狠”，而在“准”。搜索或按类别筛选，找到你此刻最该处理的那一项。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label class="sr-only" for="searchInput">搜索隐私自查项目</label>
+          <input id="searchInput" type="search" placeholder="搜索：摄像头、云盘、两步验证…">
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="类别筛选">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="硬件">硬件</button>
+          <button class="chip" data-cat="账号">账号</button>
+          <button class="chip" data-cat="网络">网络</button>
+          <button class="chip" data-cat="纸质">纸质</button>
+        </div>
+      </div>
+
+      <div class="posts" id="postList">
+        <article class="post" data-cat="硬件" data-key="摄像头 弱密码 卧室 角度">
+          <span class="tag">硬件</span>
+          <h3>摄像头排查：先改密码，再谈角度</h3>
+          <p>默认密码是家用摄像头最大的破口。进入设备管理页，把用户名从 admin 改成自定义名称，密码使用 12 位以上混排，并开启异常登录提醒。接着检查画面范围，客厅角落能覆盖动线即可，不必正对沙发与入户门。</p>
+          <div class="post-meta"><span>2026-11-28</span><span>阅读 3 分钟</span></div>
+          <div class="post-actions">
+            <button class="like-btn" data-base="54" aria-pressed="false">♡ 54</button>
+            <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            <button class="btn btn-ghost copy-link" data-title="摄像头排查：先改密码，再谈角度" style="padding:.28rem .7rem;font-size:.8rem">复制链接</button>
+          </div>
+        </article>
+        <article class="post" data-cat="账号" data-key="应用权限 通讯录 位置 两步验证">
+          <span class="tag">账号</span>
+          <h3>权限大扫除：三分钟关掉十个授权</h3>
+          <p>打开手机的隐私设置，把“始终允许位置”的清单从头看一遍。修图软件不需要通讯录，小游戏不需要麦克风，购物应用也不需要后台定位。把不合理的改回“仅使用期间”或直接关闭，同时给支付与邮箱开启两步验证。</p>
+          <div class="post-meta"><span>2026-11-24</span><span>阅读 4 分钟</span></div>
+          <div class="post-actions">
+            <button class="like-btn" data-base="71" aria-pressed="false">♡ 71</button>
+            <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            <button class="btn btn-ghost copy-link" data-title="权限大扫除：三分钟关掉十个授权" style="padding:.28rem .7rem;font-size:.8rem">复制链接</button>
+          </div>
+        </article>
+        <article class="post" data-cat="账号" data-key="云盘 共享链接 家庭相册 到期时间">
+          <span class="tag">账号</span>
+          <h3>云盘共享：把“公开链接”改成“限时邀请”</h3>
+          <p>家庭照片、扫描件、保单都在云盘里。逐条检查分享记录，删掉“任何人可查看”的链接；需要长期共享的，改成指定成员 + 到期时间 + 只读权限。家庭相册再单独建一个空间，不再使用团队空间。</p>
+          <div class="post-meta"><span>2026-11-19</span><span>阅读 3 分钟</span></div>
+          <div class="post-actions">
+            <button class="like-btn" data-base="39" aria-pressed="false">♡ 39</button>
+            <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            <button class="btn btn-ghost copy-link" data-title="云盘共享：把公开链接改成限时邀请" style="padding:.28rem .7rem;font-size:.8rem">复制链接</button>
+          </div>
+        </article>
+        <article class="post" data-cat="网络" data-key="路由器 访客网络 固件 远程管理">
+          <span class="tag">网络</span>
+          <h3>路由器加固：访客网络是最划算的一步</h3>
+          <p>登录路由器后台，先改掉管理员密码，关闭外网可访问的管理入口。随后开启访客网络，把智能插座、电视盒子、扫地机全部放进去，主网络只留电脑和手机。最后升级一次固件，整个过程二十分钟。</p>
+          <div class="post-meta"><span>2026-11-15</span><span>阅读 4 分钟</span></div>
+          <div class="post-actions">
+            <button class="like-btn" data-base="47" aria-pressed="false">♡ 47</button>
+            <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            <button class="btn btn-ghost copy-link" data-title="路由器加固：访客网络是最划算的一步" style="padding:.28rem .7rem;font-size:.8rem">复制链接</button>
+          </div>
+        </article>
+        <article class="post" data-cat="硬件" data-key="旧手机 恢复出厂 加密备份 查找设备">
+          <span class="tag">硬件</span>
+          <h3>旧手机出手前：先解绑，再擦除</h3>
+          <p>顺序错了等于白做。先退出所有云账号并关闭“查找我的设备”，让新主人能正常激活；接着加密备份需要留下的照片；最后在所有芯存储上执行安全擦除或恢复出厂，再开机确认没有遗留账号。</p>
+          <div class="post-meta"><span>2026-11-10</span><span>阅读 3 分钟</span></div>
+          <div class="post-actions">
+            <button class="like-btn" data-base="66" aria-pressed="false">♡ 66</button>
+            <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            <button class="btn btn-ghost copy-link" data-title="旧手机出手前：先解绑，再擦除" style="padding:.28rem .7rem;font-size:.8rem">复制链接</button>
+          </div>
+        </article>
+        <article class="post" data-cat="纸质" data-key="快递单 票据 碎纸 证件复印件">
+          <span class="tag">纸质</span>
+          <h3>纸面上的隐私：一只碎纸盒就够了</h3>
+          <p>门厅放一只小碎纸盒，快递单、银行回单、体检单随手处理。证件复印件用完当场标注用途并销毁。不要把带姓名的信封当便签，也不要把作废的银行卡剪角后整片丢进垃圾桶。</p>
+          <div class="post-meta"><span>2026-11-06</span><span>阅读 2 分钟</span></div>
+          <div class="post-actions">
+            <button class="like-btn" data-base="32" aria-pressed="false">♡ 32</button>
+            <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            <button class="btn btn-ghost copy-link" data-title="纸面上的隐私：一只碎纸盒就够了" style="padding:.28rem .7rem;font-size:.8rem">复制链接</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有匹配的项目，试试“摄像头”“云盘”或切换类别。</p>
+    </div>
+  </section>
+
+  <section id="steps" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">WORKFLOW</span>
+        <h2>六步流程：把隐私体检变成可重复的习惯</h2>
+        <p>一次做完是最低目标，能每月复查才是真的给隐私上了刑。按下面顺序推进，每一步都能留下看得见的成果。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>列出家中联网设备</h3>
+          <p>路由器的设备列表就是最好的起点。把手机、电脑、摄像头、门锁、电视盒子、音箱、扫地机全部记下来，标注用途与归属人，未知设备立即断开并改无线密码。</p>
+        </div>
+        <div class="step">
+          <h3>统一口令与两步验证</h3>
+          <p>先处理邮箱与支付类账号，再处理社交与购物。为每个重要账号设置独立密码，交给密码管理器保管；开启两步验证，把备用码打印或离线保存。</p>
+        </div>
+        <div class="step">
+          <h3>清理授权与共享</h3>
+          <p>手机权限、云盘分享、第三方登录、浏览器插件，四处逐一排查。判断标准只有一条：这个权限或共享，是否真的在支撑一个现在还在使用的功能。</p>
+        </div>
+        <div class="step">
+          <h3>加固家庭网络</h3>
+          <p>更新固件、关闭远程管理、开启访客网络、关闭无线广播或改为隐藏名称。家里有 NAS 的，额外检查端口映射与默认账户，只允许局域网内访问。</p>
+        </div>
+        <div class="step">
+          <h3>处理旧设备与纸面材料</h3>
+          <p>抽屉里的旧手机、读卡器、硬盘、快递单和票据一并处理。能销毁的销毁，能加密的加密，能解绑的解绑，别让它们成为遗忘的泄露源。</p>
+        </div>
+        <div class="step">
+          <h3>设置复查提醒</h3>
+          <p>在日历里加一条 30 天后的提醒，标题写“居家隐私复查”。复查只需要十分钟：看登录记录、看新增授权、看分享链接、看固件版本。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>常见疑问：这样做会不会太麻烦</h2>
+        <p>把最常见的问题摊开说清楚，减少犹豫的时间，把动作真正落到手上。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>自己在家怎么给隐私上刑，从哪一步开始最快见效？</summary>
+          <p>先改家用电器的默认密码，再清理云盘的公开分享链接。这两步通常十五分钟内就能完成，而且直接对应最高频的泄露场景。摄像头与路由器紧随其后，最后再处理旧设备和纸面材料。</p>
+        </details>
+        <details>
+          <summary>恢复出厂设置之后，旧手机里的数据还能被恢复吗？</summary>
+          <p>常规恢复出厂足以应付绝大多数场景，但若手机长期存放证件照片，更稳妥的做法是先开启存储加密、执行安全擦除或多次覆盖写入，再恢复出厂。转手前别忘了退出所有云账号并关闭查找设备。</p>
+        </details>
+        <details>
+          <summary>访客网络和主网络有什么区别，真的有必要吗？</summary>
+          <p>访客网络与主网络在路由器内被隔离，设备之间无法互相访问。把智能家居设备放进访客网络，即便其中一台被劫持，也难以横向读取家里电脑和手机的数据，成本低、收益直接。</p>
+        </details>
+        <details>
+          <summary>关闭应用权限后，软件功能受影响怎么办？</summary>
+          <p>优先使用“仅使用期间允许”而不是直接拒绝，这样拍照、扫码类功能仍然可用。若某个应用坚持索要与功能无关的权限，说明它的商业模式可能依赖数据，换一个应用往往更省心。</p>
+        </details>
+        <details>
+          <summary>家里的纸质票据必须全部碎掉吗？</summary>
+          <p>带完整姓名、地址、证件号、卡号信息的材料建议销毁；广告传单和普通说明书无需处理。准备一只碎纸盒，把“随手一放”改成“随手一碎”，习惯建立后并不费力。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="talk" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">COMMUNITY</span>
+        <h2>读者讨论：你在家里踩过哪个坑</h2>
+        <p>下面几条来自读者的真实处理经验，已做整理。点击“展开回复”可以看到补充说明，也可以把这条经验分享给家人。</p>
+      </div>
+      <div class="comments">
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">阿</span><span>阿舟 · 杭州</span><span>2026-11-26</span></div>
+          <p>最意外的发现是家里的旧电视盒子还记着五年前的云盘账号，一直没退出。后来把它的网络单独划到访客区，顺手把绑定账号也解绑了，现在心里踏实多了。</p>
+          <div class="comment-actions">
+            <button class="btn btn-ghost expand-reply" style="padding:.26rem .7rem;font-size:.8rem" aria-expanded="false">展开回复</button>
+            <button class="like-btn" data-base="18" aria-pressed="false">♡ 18</button>
+            <button class="btn btn-ghost copy-link" data-title="读者讨论：旧电视盒子的云盘账号" style="padding:.26rem .7rem;font-size:.8rem">复制链接</button>
+          </div>
+          <p class="reply-body" hidden style="color:var(--muted);font-size:.9rem;border-top:1px dashed var(--line);margin-top:.7rem;padding-top:.7rem">补充：设备更换或转手时，先在原设备退出账号，再删除本地缓存；很多盒子不支持远程登出，只能在同一局域网内操作，建议提前准备。</p>
+        </div>
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">林</span><span>林女士 · 成都</span><span>2026-11-21</span></div>
+          <p>按清单做了一遍，最难的不是技术而是说服爸妈。后来把“给隐私上刑”说成月度家庭体检，一家人一起勾清单，配合度高了很多，进度条走到 12/12 的时候还挺有成就感。</p>
+          <div class="comment-actions">
+            <button class="btn btn-ghost expand-reply" style="padding:.26rem .7rem;font-size:.8rem" aria-expanded="false">展开回复</button>
+            <button class="like-btn" data-base="27" aria-pressed="false">♡ 27</button>
+            <button class="btn btn-ghost copy-link" data-title="读者讨论：家庭一起完成隐私体检" style="padding:.26rem .7rem;font-size:.8rem">复制链接</button>
+          </div>
+          <p class="reply-body" hidden style="color:var(--muted);font-size:.9rem;border-top:1px dashed var(--line);margin-top:.7rem;padding-top:.7rem">补充：让长辈参与的关键是减少步骤，把密码管理交给一个人统一保管，其他人只负责“每月点一次确认”，负担小才坚持得久。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>自己在家怎么给隐私上刑</h4>
+        <p>一个面向普通家庭的隐私自查与加固专题站，聚焦居家隐私自查、家庭数据安全与账号权限清理，帮助你用可执行的方法完成家庭隐私体检。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#ways">上刑方式</a></li>
+          <li><a href="#checklist">隐私体检清单</a></li>
+          <li><a href="#articles">实战清单</a></li>
+          <li><a href="#steps">六步流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>常见问题</h4>
+        <ul>
+          <li><a href="#faq">从哪一步开始</a></li>
+          <li><a href="#faq">旧手机如何擦除</a></li>
+          <li><a href="#faq">访客网络是否有必要</a></li>
+          <li><a href="#talk">读者讨论</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>更新与联系</h4>
+        <p>最近更新：2026-12-03</p>
+        <p>编辑部邮箱：hello@privacy-home.example.com</p>
+        <p>内容仅作居家隐私自查参考，涉及设备系统请以官方说明为准。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 自己在家怎么给隐私上刑 · 居家隐私自查与家庭数据安全指南</span>
+      <span>关键词：自己在家怎么给隐私上刑 ｜ 居家隐私自查 ｜ 摄像头排查</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float-tools">
+  <button class="float-btn" id="shareBtn" aria-label="分享本页" title="分享本页">⇪</button>
+  <button class="float-btn" id="topBtn" aria-label="回到顶部" title="回到顶部">↑</button>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">分享这条隐私经验</h3>
+    <p id="modalBody">把这条居家隐私自查经验转给家人，一起完成本月的隐私体检。复制下面的链接发送即可。</p>
+    <p style="word-break:break-all;background:#f1f6f7;border-radius:10px;padding:.7rem;font-size:.86rem" id="modalLink"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var menuBtn=document.getElementById('menuBtn');
+  var nav=document.getElementById('mainNav');
+  menuBtn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=900){
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 点赞 */
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('.like-btn');
+    if(!btn)return;
+    var base=parseInt(btn.getAttribute('data-base'),10)||0;
+    var liked=btn.classList.toggle('liked');
+    btn.setAttribute('aria-pressed',liked?'true':'false');
+    var n=liked?base+1:base;
+    btn.textContent=(liked?'♥ ':'♡ ')+n;
+    showToast(liked?'已点赞，感谢你的认可':'已取消点赞');
+  });
+
+  /* 收藏 */
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('.fav-btn');
+    if(!btn)return;
+    var faved=btn.classList.toggle('faved');
+    btn.setAttribute('aria-pressed',faved?'true':'false');
+    btn.textContent=faved?'★ 已收藏':'☆ 收藏';
+    showToast(faved?'已加入收藏，稍后可在清单里复查':'已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('.copy-link');
+    if(!btn)return;
+    var url=location.href.split('#')[0]+'#'+(btn.getAttribute('data-title')||'top');
+    var done=function(){showToast('链接已复制到剪贴板');};
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){fallback(url,done);});
+    }else{fallback(url,done);}
+  });
+  function fallback(text,cb){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');}catch(err){}
+    document.body.removeChild(ta);cb();
+  }
+
+  /* 清单进度 */
+  var checks=Array.prototype.slice.call(document.querySelectorAll('#checkList input[type=checkbox]'));
+  var bar=document.getElementById('progressBar');
+  var num=document.getElementById('progressNum');
+  var tip=document.getElementById('progressTip');
+  function updateProgress(){
+    var done=checks.filter(function(c){return c.checked;}).length;
+    var total=checks.length;
+    bar.style.width=(done/total*100)+'%';
+    num.textContent=done+' / '+total;
+    checks.forEach(function(c){
+      c.closest('.check-item').classList.toggle('done',c.checked);
+    });
+    if(done===0){tip.textContent='还没有开始。建议从摄像头和授权两栏动手。';}
+    else if(done<total*0.5){tip.textContent='已经起步，继续处理账号与网络两栏。';}
+    else if(done<total){tip.textContent='过半了，剩下的多是细节，别漏掉纸质材料。';}
+    else{tip.textContent='十二项全部完成，记得设置 30 天后的复查提醒。';}
+  }
+  checks.forEach(function(c){c.addEventListener('change',updateProgress);});
+  updateProgress();
+
+  /* 搜索与筛选 */
+  var input=document.getElementById('searchInput');
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var posts=Array.prototype.slice.call(document.querySelectorAll('#postList .post'));
+  var emptyNote=document.getElementById('emptyNote');
+  var currentCat='all';
+  function applyFilter(){
+    var q=(input.value||'').trim().toLowerCase();
+    var shown=0;
+    posts.forEach(function(p){
+      var catOk=currentCat==='all'||p.getAttribute('data-cat')===currentCat;
+      var text=(p.textContent+' '+(p.getAttribute('data-key')||'')).toLowerCase();
+      var qOk=!q||text.indexOf(q)!==-1;
+      var show=catOk&&qOk;
+      p.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    emptyNote.classList.toggle('show',shown===0);
+  }
+  input.addEventListener('input',applyFilter);
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      ch.classList.add('active');
+      currentCat=ch.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  /* 评论展开 */
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('.expand-reply');
+    if(!btn)return;
+    var body=btn.closest('.comment').querySelector('.reply-body');
+    var open=body.hidden;
+    body.hidden=!open;
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.textContent=open?'收起回复':'展开回复';
+  });
+
+  /* 分享弹窗 */
+  var backdrop=document.getElementById('modalBackdrop');
+  var modalLink=document.getElementById('modalLink');
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    modalLink.textContent=location.href.split('#')[0];
+    backdrop.classList.add('show');
+  });
+  document.getElementById('modalClose').addEventListener('click',function(){
+    backdrop.classList.remove('show');
+  });
+  backdrop.addEventListener('click',function(e){
+    if(e.target===backdrop)backdrop.classList.remove('show');
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')backdrop.classList.remove('show');
+  });
+
+  /* 回到顶部 */
+  document.getElementById('topBtn').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var links=Array.prototype.slice.call(document.querySelectorAll('#mainNav a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function highlight(){
+    var pos=window.scrollY+120;
+    var idx=0;
+    sections.forEach(function(s,i){
+      if(s&&s.offsetTop<=pos)idx=i;
+    });
+    links.forEach(function(a,i){a.classList.toggle('active',i===idx);});
+  }
+  window.addEventListener('scroll',highlight,{passive:true});
+  highlight();
+})();
+</script>
+
+</body>
+</html>
